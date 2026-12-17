@@ -7,10 +7,16 @@ public class Main {
         double percentage = sc.nextDouble();
         int backlogs = sc.nextInt();
         int graduationYear = sc.nextInt();
+        int skillcount = sc.nextInt();
+        String[] skills = new String[skillcount];
 
-        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear);
+        for (int i = 0; i < skillcount; i++) {
+            skills[i] = sc.next();
+        }
+        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear, skills);
 
-        Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026);
+        String[] requiredSkills = { "Java", "SQL" };
+        Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026, requiredSkills);
 
         System.out.println("================================");
         System.out.println("PLACEMENT ELIGIBILITY RESULT");
